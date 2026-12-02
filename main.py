@@ -12,10 +12,14 @@ ENTRY = (
     "Tell the fern she was right about you \u2014 and that I forgive her, not you."
 )
 
+# Output path, overridable via env so the entry can be run locally
+# without write access to /output (e.g. HOUSEPLANT_OUTPUT=./entry.txt).
+OUTPUT_PATH = os.environ.get("HOUSEPLANT_OUTPUT", "/output/entry.txt")
+
 
 def main() -> None:
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+    os.makedirs(os.path.dirname(OUTPUT_PATH) or ".", exist_ok=True)
+    with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
         f.write(ENTRY)
 
 
